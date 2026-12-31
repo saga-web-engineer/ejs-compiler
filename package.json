@@ -45,7 +45,7 @@
   "scripts": {
     "dev": "tsdown --watch",
     "build": "tsdown",
-    "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json",
+    "typecheck": "tsc && tsc -p tsconfig.test.json",
     "test:cli": "vitest run src/cli",
     "prepublishOnly": "npm run build",
     "format": "biome check --write .",
