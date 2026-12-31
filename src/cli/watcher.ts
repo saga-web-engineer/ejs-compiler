@@ -1,4 +1,5 @@
 import type { Stats } from 'node:fs';
+
 import chokidar from 'chokidar';
 import { consola } from 'consola';
 import { relative, resolve } from 'pathe';
@@ -33,13 +34,16 @@ export function startWatcher(options: WatcherOptions): void {
 }
 
 async function handleFile(file: string, options: WatcherOptions): Promise<void> {
-  const { baseDir, outDir, data, exclude } = options;
+  const { baseDir, outDir, data, exclude, minify } = options;
   try {
-    const results = await compile(file, { baseDir, outDir, data, exclude });
-    for (const result of results)
-      result.output
-        ? consola.success(`${result.source} → ${result.output}`)
-        : consola.log(result.content);
+    const results = await compile(file, { baseDir, outDir, data, exclude, minify });
+    for (const result of results) {
+      if (result.output) {
+        consola.success(`${result.source} → ${result.output}`);
+      } else {
+        consola.log(result.content);
+      }
+    }
   } catch (error) {
     if (error instanceof Error && error.message.startsWith('No matching files found')) return;
     consola.error(error);

@@ -1,6 +1,10 @@
-export const meta = {
+import type { CommandMeta } from 'citty';
+
+import { version } from '../../package.json';
+
+export const meta: CommandMeta = {
   name: 'ejs-compiler',
-  version: '0.1.0',
+  version,
   description: 'Simple EJS compiler written in TypeScript, usable as both CLI and library',
 };
 
@@ -36,6 +40,12 @@ export const cliOptions = {
     type: 'boolean',
     description: 'Watch for file changes and recompile',
     alias: 'w',
+    default: false,
+  },
+  minify: {
+    type: 'boolean',
+    description: 'Reduce template whitespace using EJS rmWhitespace',
+    alias: 'm',
     default: false,
   },
 } as const;

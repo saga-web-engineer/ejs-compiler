@@ -1,6 +1,6 @@
 {
   "recommendations": [
-    "biomejs.biome",
+    "oxc.oxc-vscode",
     "editorconfig.editorconfig",
     "j69.ejs-beautify",
     "leonzalion.vscode-ejs"
