@@ -51,6 +51,16 @@ npm run test:cli     # CLI handler and watcher unit tests
 npm run test:watch   # Watch all unit tests
 ```
 
+## Dependencies
+
+- `dependencies`: Keep `^` ranges so that users receive fixes without waiting for a new release
+- `devDependencies`: Pin exact versions
+
+```bash
+npm install <package>        # dependencies
+npm install -D -E <package>  # devDependencies
+```
+
 ## Publishing
 
 `.npmrc` sets `ignore-scripts=true`, so `prepublishOnly` (the build) does not run by default. Always publish with:
