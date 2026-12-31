@@ -1,6 +1,6 @@
 {
   "name": "@s.a.g.a/ejs-compiler",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Simple EJS compiler written in TypeScript, usable as both CLI and library",
   "keywords": [
     "cli",

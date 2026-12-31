@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2027-01-01
+
+### Added
+
+- `EjsRspackPlugin` (`@s.a.g.a/ejs-compiler/rspack`): compile EJS pages to HTML as part of an Rspack build
+- `minify` option (`-m, --minify`): reduce template whitespace using EJS `rmWhitespace` (default: `false`)
+
+### Changed
+
+- Update EJS from v5 to v7. EJS options (e.g. `delimiter`) inside `data` are no longer applied, and inherited properties of `data` are no longer available as top-level variables
+- Update chokidar from v5 to v6
+
+### Fixed
+
+- `--version` now shows the installed version instead of `0.1.0`
+- Fix the package name in the README library example
+
 ## [1.0.0] - 2026-04-30
 
 ### Added
