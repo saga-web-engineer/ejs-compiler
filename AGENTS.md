@@ -51,6 +51,14 @@ npm run test:cli     # CLI handler and watcher unit tests
 npm run test:watch   # Watch all unit tests
 ```
 
+## Publishing
+
+`.npmrc` sets `ignore-scripts=true`, so `prepublishOnly` (the build) does not run by default. Always publish with:
+
+```bash
+npm publish --ignore-scripts=false
+```
+
 ## Coding Standards
 
 ### Variables & Control Flow
@@ -171,6 +179,14 @@ npm test             # src内の全ユニットテストを実行（ビルド不
 npm run test:unit    # 全ユニットテストを実行
 npm run test:cli     # CLIハンドラー・watcherのユニットテスト
 npm run test:watch   # 全ユニットテストを監視実行
+```
+
+## 公開
+
+`.npmrc` で `ignore-scripts=true` にしているため、そのままでは `prepublishOnly`（ビルド）が実行されない。必ず次のコマンドで公開する。
+
+```bash
+npm publish --ignore-scripts=false
 ```
 
 ## コーディング規約
