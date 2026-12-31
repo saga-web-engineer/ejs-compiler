@@ -75,7 +75,7 @@ inserted at render time is not compressed.
 Use ejs-compiler programmatically in your Node.js projects:
 
 ```javascript
-import { compile, loadOptionsData } from 'ejs-compiler';
+import { compile, loadOptionsData } from '@s.a.g.a/ejs-compiler';
 
 // Compile templates with options
 const results = await compile('**/*.ejs', {
