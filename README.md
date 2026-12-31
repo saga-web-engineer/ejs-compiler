@@ -75,7 +75,7 @@ inserted at render time is not compressed.
 Use ejs-compiler programmatically in your Node.js projects:
 
 ```javascript
-import { compile, loadOptionsData } from 'ejs-compiler';
+import { compile, loadOptionsData } from '@s.a.g.a/ejs-compiler';
 
 // Compile templates with options
 const results = await compile('**/*.ejs', {
@@ -108,6 +108,7 @@ console.log(results[0].content); // Access compiled HTML
 Compiles EJS template files.
 
 **Parameters:**
+
 - `filePattern` (string | string[]): File pattern(s) supporting glob syntax
 - `options` (CompilerOptions):
   - `baseDir` (string): Base directory for resolving paths
@@ -125,6 +126,7 @@ const results = await compile('index.ejs', {
 ```
 
 **Returns:** `Promise<CompileResult[]>`
+
 - `source` (string): Source file path
 - `output` (string | undefined): Output file path (undefined if no outDir)
 - `content` (string): Compiled HTML content
@@ -134,6 +136,7 @@ const results = await compile('index.ejs', {
 Loads data from JSON file or JSON string.
 
 **Parameters:**
+
 - `input` (string): File path or JSON string
 
 **Returns:** `Promise<Record<string, unknown>>`

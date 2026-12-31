@@ -1,27 +1,22 @@
 {
   "compilerOptions": {
-    "target": "esnext",
+    "target": "es2025",
     "module": "preserve",
-    "lib": ["esnext"],
-    "moduleResolution": "bundler",
-    "resolveJsonModule": true,
-    "allowSyntheticDefaultImports": true,
-    "esModuleInterop": true,
-    "strict": true,
+    "lib": ["es2025"],
+    "types": ["node"],
+    "noEmit": true,
     "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
     "isolatedDeclarations": true,
     "noUncheckedIndexedAccess": true,
-    "noUncheckedSideEffectImports": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noImplicitReturns": true,
     "skipLibCheck": true,
-    "forceConsistentCasingInFileNames": true,
     "declaration": true,
     "declarationMap": true,
-    "sourceMap": true,
-    "types": ["node", "ejs"]
+    "sourceMap": true
   },
   "include": ["src/**/*"],
-  "exclude": ["node_modules", "dist", "src/**/*.test.ts"]
+  "exclude": ["src/**/*.test.ts"]
 }

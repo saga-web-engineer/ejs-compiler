@@ -1,6 +1,7 @@
 import { type CommandContext, parseArgs } from 'citty';
 import { consola } from 'consola';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+
 import { compile, loadOptionsData } from '../lib/index';
 import { cliOptions as args } from './config';
 import { compileHandler } from './handler';
@@ -45,18 +46,18 @@ describe('compileHandler', function () {
     expect(process.exit).not.toHaveBeenCalled();
   });
 
-  it.each([
-    'data.json',
-    '{"title":"Hello"}',
-  ])('loads options from %s and forwards the data', async function (input) {
-    const data = { title: 'Hello' };
-    vi.mocked(loadOptionsData).mockResolvedValue(data);
+  it.each(['data.json', '{"title":"Hello"}'])(
+    'loads options from %s and forwards the data',
+    async function (input) {
+      const data = { title: 'Hello' };
+      vi.mocked(loadOptionsData).mockResolvedValue(data);
 
-    await compileHandler(createContext(['-O', input]));
+      await compileHandler(createContext(['-O', input]));
 
-    expect(loadOptionsData).toHaveBeenCalledExactlyOnceWith(input);
-    expect(compile).toHaveBeenCalledWith('*.ejs', expect.objectContaining({ data }));
-  });
+      expect(loadOptionsData).toHaveBeenCalledExactlyOnceWith(input);
+      expect(compile).toHaveBeenCalledWith('*.ejs', expect.objectContaining({ data }));
+    },
+  );
 
   it('forwards paths and trims comma-separated exclusions', async function () {
     await compileHandler(
@@ -87,35 +88,35 @@ describe('compileHandler', function () {
     expect(compile).toHaveBeenCalledWith('*.ejs', expect.objectContaining({ minify: true }));
   });
 
-  it.each([
-    '-w',
-    '--watch',
-  ])('forwards compilation options to watch mode with %s', async function (flag) {
-    const data = { title: 'Hello' };
-    vi.mocked(loadOptionsData).mockResolvedValue(data);
-    await compileHandler(
-      createContext([
-        flag,
-        '-o',
-        'output',
-        '-b',
-        'templates',
-        '-O',
-        'data.json',
-        '-e',
-        '_*.ejs',
-        '-m',
-      ]),
-    );
-    expect(startWatcher).toHaveBeenCalledExactlyOnceWith({
-      filePattern: '*.ejs',
-      baseDir: 'templates',
-      outDir: 'output',
-      data,
-      exclude: ['_*.ejs'],
-      minify: true,
-    });
-  });
+  it.each(['-w', '--watch'])(
+    'forwards compilation options to watch mode with %s',
+    async function (flag) {
+      const data = { title: 'Hello' };
+      vi.mocked(loadOptionsData).mockResolvedValue(data);
+      await compileHandler(
+        createContext([
+          flag,
+          '-o',
+          'output',
+          '-b',
+          'templates',
+          '-O',
+          'data.json',
+          '-e',
+          '_*.ejs',
+          '-m',
+        ]),
+      );
+      expect(startWatcher).toHaveBeenCalledExactlyOnceWith({
+        filePattern: '*.ejs',
+        baseDir: 'templates',
+        outDir: 'output',
+        data,
+        exclude: ['_*.ejs'],
+        minify: true,
+      });
+    },
+  );
 
   it('prints each result in order when writing to stdout', async function () {
     vi.mocked(compile).mockResolvedValue([
