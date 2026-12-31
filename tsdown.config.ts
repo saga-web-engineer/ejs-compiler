@@ -4,6 +4,7 @@ export default defineConfig({
   entry: {
     index: './src/lib/index.ts',
     cli: './src/cli/index.ts',
+    rspack: './src/rspack/index.ts',
   },
   format: 'esm',
   platform: 'node',

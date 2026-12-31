@@ -8,6 +8,7 @@ This file provides guidelines for AI agents like Claude Code when working on thi
 
 - **CLI**: Batch compile template files with the `ejs-compiler` command
 - **Library**: Programmatic usage via `import { compile } from '@s.a.g.a/ejs-compiler'`
+- **Rspack plugin**: `EjsRspackPlugin` from `@s.a.g.a/ejs-compiler/rspack`
 - **Tech Stack**: TypeScript, tsdown, ESM only (Node.js 24+)
 
 ## Directory Structure
@@ -15,10 +16,11 @@ This file provides guidelines for AI agents like Claude Code when working on thi
 ```
 src/
 ├── cli/    # CLI-specific code
-└── lib/    # Core library (reusable)
+├── lib/    # Core library (reusable)
+└── rspack/ # Rspack plugin
 ```
 
-**Dependency**: CLI → LIB (one-way only)
+**Dependency**: CLI → LIB, RSPACK → LIB (one-way only)
 
 ## CLI Options
 
@@ -72,6 +74,7 @@ npm publish --ignore-scripts=false
   - Benefit 1: Function names appear in stack traces for easier debugging
   - Benefit 2: Hoisting provides flexibility in definition order within files
   - Benefit 3: Clear function independence improves readability
+  - Exception: Short inline callbacks may use arrow functions. Extract longer ones into named functions
 - Place exported public functions at the top (top-down approach)
 - Place non-exported private functions at the bottom
 - Arrange helper functions to make dependencies clear

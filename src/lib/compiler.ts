@@ -72,7 +72,7 @@ export function normalizeExcludePattern(pattern: string): string {
   return pattern;
 }
 
-function getOutputFileName(file: string): string {
+export function getOutputFileName(file: string): string {
   const withoutEjs = file.endsWith('.ejs') ? file.slice(0, -4) : file;
   const hasExtension = /\.[^/\\]+$/.test(withoutEjs);
 
