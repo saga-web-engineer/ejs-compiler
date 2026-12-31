@@ -1,8 +1,10 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
+
 import ejs from 'ejs';
 import fg from 'fast-glob';
 import { dirname, join } from 'pathe';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+
 import { compile, loadOptionsData } from './index';
 
 vi.mock('node:fs/promises', function () {

@@ -1,4 +1,5 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
+
 import ejs from 'ejs';
 import fg from 'fast-glob';
 import { dirname, join } from 'pathe';

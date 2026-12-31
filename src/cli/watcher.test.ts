@@ -1,6 +1,7 @@
 import chokidar, { FSWatcher } from 'chokidar';
 import { consola } from 'consola';
 import { describe, expect, it, onTestFinished, vi } from 'vitest';
+
 import { compile } from '../lib/index';
 import { startWatcher } from './watcher';
 
@@ -24,34 +25,36 @@ describe('startWatcher', function () {
     expect(consola.info).toHaveBeenCalledExactlyOnceWith('Watching for changes...');
   });
 
-  it.each([
-    'change',
-    'add',
-  ] as const)('compiles the file on %s and preserves options', async function (event) {
-    const watcher = makeWatcher();
-    vi.mocked(compile).mockResolvedValue([
-      { source: '/base/index.ejs', output: '/out/index.html', content: '' },
-    ]);
-    startWatcher({
-      filePattern: '*.ejs',
-      baseDir: '/base',
-      outDir: '/out',
-      data: { title: 'Hello' },
-      exclude: ['_*'],
-      minify: true,
-    });
-    watcher.emit(event, '/base/index.ejs');
-    await vi.waitFor(function () {
-      expect(consola.success).toHaveBeenCalledExactlyOnceWith('/base/index.ejs → /out/index.html');
-    });
-    expect(compile).toHaveBeenCalledExactlyOnceWith('index.ejs', {
-      baseDir: '/base',
-      outDir: '/out',
-      data: { title: 'Hello' },
-      exclude: ['_*'],
-      minify: true,
-    });
-  });
+  it.each(['change', 'add'] as const)(
+    'compiles the file on %s and preserves options',
+    async function (event) {
+      const watcher = makeWatcher();
+      vi.mocked(compile).mockResolvedValue([
+        { source: '/base/index.ejs', output: '/out/index.html', content: '' },
+      ]);
+      startWatcher({
+        filePattern: '*.ejs',
+        baseDir: '/base',
+        outDir: '/out',
+        data: { title: 'Hello' },
+        exclude: ['_*'],
+        minify: true,
+      });
+      watcher.emit(event, '/base/index.ejs');
+      await vi.waitFor(function () {
+        expect(consola.success).toHaveBeenCalledExactlyOnceWith(
+          '/base/index.ejs → /out/index.html',
+        );
+      });
+      expect(compile).toHaveBeenCalledExactlyOnceWith('index.ejs', {
+        baseDir: '/base',
+        outDir: '/out',
+        data: { title: 'Hello' },
+        exclude: ['_*'],
+        minify: true,
+      });
+    },
+  );
 
   it('prints compiled content when there is no output path', async function () {
     const watcher = makeWatcher();
