@@ -43,30 +43,37 @@ async function emitPages(
   compilation: Compilation,
   options: EjsRspackPluginOptions,
 ): Promise<void> {
-  const { data, exclude = [], minify } = options;
-  const baseDir = resolve(compiler.context, options.pages);
+  const { exclude = [] } = options;
 
   compilation.contextDependencies.add(resolve(compiler.context, options.watch));
 
   const pages = await fg('**/[!_]*.ejs', {
-    cwd: baseDir,
+    cwd: resolve(compiler.context, options.pages),
     ignore: exclude.map(normalizeExcludePattern),
   });
 
-  await Promise.all(
-    pages.map(async (page) => {
-      // Report errors per page so that one broken page does not drop the others
-      try {
-        const results = await compile(fg.escapePath(page), { baseDir, data, minify });
-        for (const { content } of results) {
-          compilation.emitAsset(
-            getOutputFileName(page),
-            new compiler.rspack.sources.RawSource(content),
-          );
-        }
-      } catch (error) {
-        compilation.errors.push(error instanceof Error ? error : new Error(String(error)));
-      }
-    }),
-  );
+  await Promise.all(pages.map((page) => emitPage(page, compiler, compilation, options)));
+}
+
+async function emitPage(
+  page: string,
+  compiler: Compiler,
+  compilation: Compilation,
+  options: EjsRspackPluginOptions,
+): Promise<void> {
+  const { data, minify } = options;
+  const baseDir = resolve(compiler.context, options.pages);
+
+  // Report errors per page so that one broken page does not drop the others
+  try {
+    const results = await compile(fg.escapePath(page), { baseDir, data, minify });
+    for (const { content } of results) {
+      compilation.emitAsset(
+        getOutputFileName(page),
+        new compiler.rspack.sources.RawSource(content),
+      );
+    }
+  } catch (error) {
+    compilation.errors.push(error instanceof Error ? error : new Error(String(error)));
+  }
 }

@@ -74,6 +74,7 @@ npm publish --ignore-scripts=false
   - Benefit 1: Function names appear in stack traces for easier debugging
   - Benefit 2: Hoisting provides flexibility in definition order within files
   - Benefit 3: Clear function independence improves readability
+  - Exception: Short inline callbacks may use arrow functions. Extract longer ones into named functions
 - Place exported public functions at the top (top-down approach)
 - Place non-exported private functions at the bottom
 - Arrange helper functions to make dependencies clear
