@@ -141,6 +141,40 @@ Loads data from JSON file or JSON string.
 
 **Returns:** `Promise<Record<string, unknown>>`
 
+### As an Rspack Plugin
+
+Compile EJS pages to HTML as part of an Rspack build. Requires `@rspack/core` v2.
+
+```typescript
+// rspack.config.ts
+import { defineConfig } from '@rspack/cli';
+import { EjsRspackPlugin } from '@s.a.g.a/ejs-compiler/rspack';
+
+export default defineConfig({
+  plugins: [
+    new EjsRspackPlugin({
+      pages: 'src/templates/pages',
+      watch: 'src/templates',
+    }),
+  ],
+});
+```
+
+The directory structure of `pages` is kept in the output. For example,
+`src/templates/pages/work/work1.ejs` becomes `work/work1.html` in `output.path`.
+Files starting with `_` are skipped. If a page fails to compile, the error is reported
+and the other pages are still emitted.
+
+**Options:**
+
+- `pages` (string): Directory of page templates **[required]**
+- `watch` (string): Directory to watch for changes, including partials **[required]**
+- `data` (Record<string, unknown>): Data to pass to templates
+- `exclude` (string[]): File patterns to exclude
+- `minify` (boolean): Enable EJS `rmWhitespace` (default: false)
+
+Relative paths are resolved from the Rspack `context`.
+
 ## Development
 
 Building from source requires Node.js 24.11+ (24.x) or 26+ for tsdown.
@@ -179,7 +213,8 @@ Tests use Vitest in the Node.js environment and live alongside the source files 
 `src/**/*.test.ts`. Library unit tests mock file access, file discovery, and EJS
 rendering to check compiler behavior and error handling. CLI unit tests mock the
 library, logging, and process exit to check argument forwarding, output, and errors.
-Tests do not spawn processes or create template files.
+The Rspack plugin tests run real Rspack builds in a temporary directory.
+Tests do not spawn processes.
 
 `npm run typecheck` checks both source code and test/configuration files. All test
 commands run directly against the TypeScript source without a build step.
